@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>أسئلة متتالية</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(120deg, #74ebd5, #ACB6E5);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .quiz-container {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      width: 400px;
+      text-align: center;
+    }
+    .question {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .answers button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #4e73df;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .answers button:hover {
+      background: #2e59d9;
+    }
+    input[type="text"] {
+      width: 90%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <div id="quiz"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {q: "1- راك باغي تجيب الباك", a: ["ايه", "لالا"]},
+      {q: "2- روح نكمك تديه فزبي", a: ["صحيت", "الله يحفظك"]},
+      {q: "3- راك تبنيط", a: ["ايه", "لالا"]},
+      {q: "4- تبنييط مليح", a: ["معلومة كزبي", "صحيت"]},
+      {q: "5- شيخة تع فرونسي غوز بصح جلبابية", a: ["عندك الصح شيخة زلة", "صح غوز"]},
+      {q: "6- ليسي صرموم مفيهش الزل", a: ["عندك الصح", "راك غالط"]},
+      {q: "7- تصلي ولالا", a: ["ايه", "لالا"]},
+      {q: "8- تديرلي ابوني فلانستا ولا نجي نحويك", a: ["نديرلك", "احويني"]},
+      {q: "9- انستا تاعي  @xlx_6l6_xlx", a: "input"}
+    ];
+
+    let current = 0;
+    const quizDiv = document.getElementById("quiz");
+
+    function showQuestion(i) {
+      quizDiv.innerHTML = "";
+      if (i < questions.length) {
+        const q = document.createElement("div");
+        q.className = "question";
+        q.textContent = questions[i].q;
+        quizDiv.appendChild(q);
+
+        const ansDiv = document.createElement("div");
+        ansDiv.className = "answers";
+
+        if (questions[i].a === "input") {
+          const input = document.createElement("input");
+          input.type = "text";
+          input.placeholder = "اكتب جوابك هنا...";
+          ansDiv.appendChild(input);
+
+          const btn = document.createElement("button");
+          btn.textContent = "إرسال";
+          btn.onclick = () => finishQuiz(input.value);
+          ansDiv.appendChild(btn);
+        } else {
+          questions[i].a.forEach(answer => {
+            const btn = document.createElement("button");
+            btn.textContent = answer;
+            btn.onclick = () => {
+              current++;
+              showQuestion(current);
+            };
+            ansDiv.appendChild(btn);
+          });
+        }
+
+        quizDiv.appendChild(ansDiv);
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz(lastInput = "") {
+      quizDiv.innerHTML = `<h2>شكرا على المشاركة!</h2>
+      ${lastInput ? "<p>جوابك الأخير: " + lastInput + "</p>" : ""}`;
+    }
+
+    showQuestion(current);
+  </script>
+</body>
+</html>
